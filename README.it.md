@@ -64,6 +64,10 @@ R:  No. 79 soggetti depressi vs 740 controlli, Mann-Whitney U,
 **Stack**: Spark 3.5.1 · JDK 17 · Python 3.11 · LangGraph 1.2 · Streamlit ·
 Plotly · Pandera · sqlglot · tiktoken · MinIO (S3-compatibile) · Docker Compose.
 
+**Storage supportati**: filesystem locale, `s3a://` (MinIO) e Unity Catalog Volumes.
+Lo stesso job Medallion gira anche su **Databricks Free Edition** (serverless, Delta, Asset Bundle):
+vedi [docs/databricks.md](docs/databricks.md).
+
 ## Quickstart
 
 Docker Desktop deve essere in esecuzione; tutto gira dentro il container, così
@@ -170,6 +174,7 @@ dataset, e il sistema lo dichiara in ogni risposta pertinente.
 | [docs/data.md](docs/data.md) | il corpus, la sua policy, cosa può e non può rispondere |
 | [docs/decisions.md](docs/decisions.md) | i quattro ADR più le decisioni prese senza uno |
 | [docs/roadmap.md](docs/roadmap.md) | i limiti, e cosa farei dopo |
+| [docs/databricks.md](docs/databricks.md) | la stessa pipeline su Databricks Free Edition: bundle, job serverless, metriche Delta, cosa si è rotto |
 
 [`CONTEXT.md`](CONTEXT.md) contiene il vocabolario di dominio, [`docs/adr/`](docs/adr/README.md)
 i decision record, e [`.scratch/spark-data-agent-revamp/`](.scratch/spark-data-agent-revamp/map.md)

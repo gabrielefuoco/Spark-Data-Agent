@@ -3,7 +3,7 @@
 An index of the architecture decision records in [`docs/adr/`](adr/README.md),
 plus the decisions that shaped the code but never deserved a full ADR.
 
-## The four ADRs
+## The five ADRs
 
 | ADR | decision | cost |
 |---|---|---|
@@ -11,6 +11,7 @@ plus the decisions that shaped the code but never deserved a full ADR.
 | [0002](adr/0002-langgraph-cyclical-stategraph-vs-llamaindex.md) | a LangGraph `StateGraph` instead of the LlamaIndex `AgentWorkflow` that was there | a framework to learn; control that is explicit rather than emergent |
 | [0003](adr/0003-openrouter-multi-model-routing.md) | dual backend: local Ollama for development, OpenRouter for remote, with separate router and critic models | two code paths, and a configuration surface nobody exercises at once |
 | [0004](adr/0004-tool-calling-loop-vs-fixed-pipeline.md) | a bounded tool loop instead of one query per turn | auditability moves from the shape of the graph to the trace and the appendix |
+| [0005](adr/0005-databricks-serverless.md) | the same pipeline on Databricks Free Edition, serverless and Delta, with the local ingestion unchanged | no RDDs, no `persist()`, ANSI parsing; a second target to keep green |
 
 ADR 0004 supersedes the topology in 0002 while keeping its reasoning: LangGraph
 was the right framework, the fixed pipeline inside it was not.

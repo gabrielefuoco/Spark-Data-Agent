@@ -38,7 +38,7 @@ jobs:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Pinned to a moving ref on purpose: setup-cli publishes no stable major tag.
       - uses: databricks/setup-cli@main
@@ -56,7 +56,7 @@ jobs:
       # The evidence outlives the workspace: keep it for a quarter.
       - name: Upload the run summary
         if: ${{ always() && inputs.run_job }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: databricks-run-summary
           path: databricks/run.json

@@ -1,0 +1,51 @@
+# Databricks Asset Bundle: the Medallion pipeline on Free Edition (serverless).
+#
+#   databricks bundle validate
+#   databricks bundle deploy
+#   databricks bundle run medallion
+#
+# Host and token come from DATABRICKS_HOST / DATABRICKS_TOKEN in the environment, never
+# from this file: the CLI refuses to interpolate authentication fields ("Variable
+# interpolation is not supported for fields that configure authentication").
+#
+# No cluster configuration anywhere: Free Edition has serverless only, and the job
+# declares an environment instead. No secrets in variables either.
+bundle:
+  name: spark-data-agent-databricks
+
+variables:
+  catalog:
+    description: Unity Catalog catalog that holds the Medallion tables.
+    default: workspace
+  schema:
+    description: Schema (database) created inside the catalog.
+    default: medallion
+  raw_path:
+    description: Volume path holding `posts/` (eRISK XML) and `labels/` (ground truth TSV).
+    default: /Volumes/workspace/medallion/raw
+
+targets:
+  free_edition:
+    default: true
+    mode: development
+    resources:
+      jobs:
+        medallion:
+          name: medallion-serverless
+          max_concurrent_runs: 1
+          tasks:
+            - task_key: medallion
+              spark_python_task:
+                python_file: ./medallion_job.py
+                parameters:
+                  - --catalog
+                  - ${var.catalog}
+                  - --schema
+                  - ${var.schema}
+                  - --raw-path
+                  - ${var.raw_path}
+              environment_key: serverless
+          environments:
+            - environment_key: serverless
+              spec:
+                client: "2"

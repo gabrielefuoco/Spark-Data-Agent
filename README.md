@@ -25,6 +25,7 @@ A:  No. 79 soggetti depressi vs 740 controlli, Mann-Whitney U,
 - [What it does](#what-it-does)
 - [Architecture](#architecture)
 - [Quickstart](#quickstart)
+- [Run on Databricks](#run-on-databricks)
 - [How a question becomes an answer](#how-a-question-becomes-an-answer)
 - [Measured behaviour](#measured-behaviour)
 - [The data](#the-data)
@@ -95,6 +96,21 @@ docker compose exec dev python -m streamlit run src/ui/app.py --server.address 0
 
 `.env` is read by Compose when the container is created: after editing it, run
 `docker compose up -d --force-recreate dev`, or the old environment stays.
+
+## Run on Databricks
+
+The Medallion pipeline also runs on **Databricks Free Edition** — serverless only, Delta tables in
+Unity Catalog, no cluster configuration — deployed from a two-file Asset Bundle. Measured on a
+synthetic subset: 5,004 posts through Bronze, Silver and Gold in 35.7 s, 0,00 €.
+
+```bash
+databricks bundle validate && databricks bundle deploy && databricks bundle run medallion
+```
+
+Needs `DATABRICKS_HOST` and `DATABRICKS_TOKEN` in the environment (a short-lived personal access
+token: Free Edition offers no service principals). The storage targets are local, `s3a://` and
+Unity Catalog Volumes. Constraints, the measured Delta metrics and the six things that did not work
+are in [docs/databricks.md](docs/databricks.md).
 
 ## How a question becomes an answer
 
@@ -168,7 +184,7 @@ and the system states it in every relevant answer.
 | [docs/operations.md](docs/operations.md) | runbooks, every environment variable, troubleshooting |
 | [docs/testing.md](docs/testing.md) | what the 148 tests cover, and what they cannot |
 | [docs/data.md](docs/data.md) | the corpus, its policy, what it can and cannot answer |
-| [docs/decisions.md](docs/decisions.md) | the four ADRs plus the decisions made without one |
+| [docs/decisions.md](docs/decisions.md) | the five ADRs plus the decisions made without one |
 | [docs/roadmap.md](docs/roadmap.md) | limits, and what I would do next |
 | [docs/databricks.md](docs/databricks.md) | the same pipeline on Databricks Free Edition: bundle, serverless job, Delta metrics, what broke |
 

@@ -1,0 +1,64 @@
+# Manual deploy of the Medallion job to Databricks Free Edition.
+#
+# `workflow_dispatch` only, never `on: push`: the deploy needs a short-lived personal
+# access token, and a token that expires must not be able to turn the history red. A
+# dated green run is worth more than a pipeline that fails on a schedule nobody chose.
+#
+# Required repository secrets: DATABRICKS_HOST, DATABRICKS_TOKEN.
+# The bundle lives in `databricks/`, so a root-level bundle cannot sync `data/` by accident.
+name: databricks-deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Bundle target
+        type: choice
+        default: free_edition
+        options:
+          - free_edition
+      run_job:
+        description: Run the Medallion job after deploying
+        type: boolean
+        default: true
+
+concurrency:
+  group: databricks-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: validate, deploy, run
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: databricks
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned to a moving ref on purpose: setup-cli publishes no stable major tag.
+      - uses: databricks/setup-cli@main
+
+      - name: Validate the bundle
+        run: databricks bundle validate -t ${{ inputs.target }}
+
+      - name: Deploy the bundle
+        run: databricks bundle deploy -t ${{ inputs.target }}
+
+      - name: Run the Medallion job
+        if: ${{ inputs.run_job }}
+        run: databricks bundle run medallion -t ${{ inputs.target }} --output json | tee run.json
+
+      # The evidence outlives the workspace: keep it for a quarter.
+      - name: Upload the run summary
+        if: ${{ always() && inputs.run_job }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: databricks-run-summary
+          path: databricks/run.json
+          retention-days: 90
+          if-no-files-found: warn

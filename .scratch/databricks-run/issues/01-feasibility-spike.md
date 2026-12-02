@@ -1,8 +1,8 @@
 # Ticket: 01 — Verifica di fattibilità in 45 minuti
 
 Type: research
-Status: ready-for-agent
-Assignee:
+Status: resolved
+Assignee: agent (run in workspace, 2026-12-02)
 
 Blocked by: none
 
@@ -51,6 +51,24 @@ esatto usato per ciascuna. Va committato: è il primo pezzo del pack di evidenza
 qualcosa non funziona è la prova che il limite è della piattaforma, non del progetto.
 
 Aggiornare il ticket 02 con le risposte.
+
+## Risultato (2026-12-02)
+
+Eseguito in ~30 minuti di attesa reale su `dbc-a4f5392d-ce28.cloud.databricks.com` (Spark 4.2.0
+serverless), con bundle usa-e-getta in `.scratch/databricks-run/spike/` e dati sintetici generati
+dentro il run. Documento: [`docs/databricks-feasibility.md`](../../../docs/databricks-feasibility.md).
+
+- **Q1 — PAT: sì.** Generato da Settings → Developer, la CLI autentica subito; scadenza massima non
+  sondata (non serve alla decisione). «CI/CD» resta una parola utilizzabile.
+- **Q2 — `from_xml`: sì, ma solo con schema struct o variant.** L'array come schema radice è
+  rifiutato (`DATATYPE_MISMATCH.INVALID_XML_SCHEMA`); funziona `struct<WRITING:array<struct<…>>>`.
+  **Molto più importante: anche `spark.read.format("xml")` funziona su serverless**, perché
+  `spark-xml` è dentro il Databricks Runtime — «niente JAR» vale per i JAR utente, non per il reader
+  incluso. L'ingestione XML locale è quindi portabile così com'è.
+- **Q3 — `mapInPandas`: sì.** Percorso Python puro disponibile, ma ora è una scelta, non un obbligo.
+- Controprove verificate: `.rdd` non implementato; `input_file_name()` vietato da Unity Catalog;
+  `spark.conf.get("spark.databricks.clusterUsageTags.*")` **solleva** invece di tornare il default;
+  `workspace.host` non è interpolabile nel bundle.
 
 ## Note
 

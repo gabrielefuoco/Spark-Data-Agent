@@ -1,8 +1,8 @@
 # Ticket: 03 — Pack di evidenza del deploy
 
 Type: task
-Status: ready-for-agent
-Assignee:
+Status: resolved
+Assignee: agent (2026-12-02)
 
 Blocked by: 02
 
@@ -59,12 +59,29 @@ esistere davvero: è la prima cosa che viene aperta.
 
 ## Criteri di accettazione
 
-- [ ] I cinque file esistono e sono committati
-- [ ] `docs/databricks.md` sta in una pagina
-- [ ] I numeri in `databricks.md` coincidono con quelli nel JSON dell'evidenza
-- [ ] Nessuna stima di costo presentata come misurata
-- [ ] README (EN e IT) linka il documento
-- [ ] C'è una sezione «cosa non ha funzionato» con almeno tre voci vere
+- [x] I cinque file esistono e sono committati (leggasi: presenti nell'albero; il commit lo fa
+      l'utente)
+- [x] `docs/databricks.md` sta in una pagina
+- [x] I numeri in `databricks.md` coincidono con quelli nel JSON dell'evidenza
+- [x] Nessuna stima di costo presentata come misurata (0,00 € misurato; corpus intero «non misurato»)
+- [x] README (EN e IT) linka il documento
+- [x] C'è una sezione «cosa non ha funzionato» con almeno tre voci vere (ce ne sono sei)
+
+## Risultato (2026-12-02)
+
+| File | Stato |
+|---|---|
+| `databricks/databricks.yml` | creato (non alla radice: vedi ticket 02) |
+| `databricks/medallion_job.py` | creato |
+| `docs/databricks.md` | creato, una pagina |
+| `docs/evidence/databricks-run-summary.json` | creato, sanitizzato (niente token, niente account id, niente location) |
+| `docs/adr/0005-databricks-serverless.md` | creato |
+| `README.md` / `README.it.md` | link + storage supportati aggiornati |
+| `.github/workflows/databricks-deploy.yml` | creato (ticket 02): `workflow_dispatch` soltanto |
+
+Manca solo ciò che richiede una mano umana: lo screenshot del DAG e delle tabelle (opzionale per
+questo ticket) e il bullet nel CV, che resta nel ticket 02 di `.scratch/cloud-gap-and-cv-v3`
+dell'altro repository — **dopo**, mai prima.
 
 ## Note
 

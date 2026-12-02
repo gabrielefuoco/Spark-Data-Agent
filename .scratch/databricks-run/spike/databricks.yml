@@ -1,0 +1,29 @@
+# Throwaway bundle for the ticket 01 spike.
+#
+# A bundle rather than a notebook on purpose: it exercises the exact mechanism the
+# real job needs (serverless environment, spark_python_task, no cluster config), so a
+# green spike also proves the ticket 02 deploy path.
+bundle:
+  name: databricks-spike
+
+targets:
+# No `workspace.host` here: the CLI refuses to interpolate authentication fields
+# ("Variable interpolation is not supported for fields that configure"). It reads
+# DATABRICKS_HOST and DATABRICKS_TOKEN from the environment instead.
+  free_edition:
+    default: true
+    mode: development
+
+resources:
+  jobs:
+    spike:
+      name: spike-serverless
+      tasks:
+        - task_key: spike
+          spark_python_task:
+            python_file: ./spike.py
+          environment_key: serverless
+      environments:
+        - environment_key: serverless
+          spec:
+            client: "2"

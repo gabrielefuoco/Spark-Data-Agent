@@ -90,6 +90,28 @@
       "version": 1
     }
   },
+  "ci_runs": [
+    {
+      "workflow": "databricks-deploy (workflow_dispatch)",
+      "github_run_id": 46929535198,
+      "commit": "0ea8551",
+      "started_at": "2026-12-02T16:53:18Z",
+      "finished_at": "2026-12-02T16:54:22Z",
+      "duration_seconds": 64,
+      "conclusion": "success",
+      "note": "first run from a clean checkout; reproduced the same counts as the local deploy"
+    },
+    {
+      "workflow": "databricks-deploy (workflow_dispatch)",
+      "github_run_id": 46929821068,
+      "commit": "793e4b7",
+      "started_at": "2026-12-02T16:55:06Z",
+      "finished_at": "2026-12-02T16:56:04Z",
+      "duration_seconds": 58,
+      "conclusion": "success",
+      "note": "re-run after bumping checkout/upload-artifact to v7; no deprecated-node annotation, same counts"
+    }
+  ],
   "cost": {
     "billed_eur": 0.0,
     "basis": "Free Edition, serverless usage subject to the fair-usage quota, no payment method",

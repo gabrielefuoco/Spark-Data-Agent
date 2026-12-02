@@ -20,6 +20,7 @@ databricks bundle run medallion          # prints MEDALLION_SUMMARY_JSON
 | **Dataset** | synthetic corpus (`scripts/generate_dev_sample.py`): 102 XML files, 100 labelled subjects |
 | **Storage** | Unity Catalog Volume `/Volumes/workspace/medallion/raw` (input) + `workspace.medallion` (tables) |
 | **Cost** | **0,00 €** — Free Edition, no payment method, fair-usage quota. Any whole-corpus figure would be an **unmeasured order of magnitude** |
+| **Reproduced** | twice from a clean checkout by the `databricks-deploy` workflow (`workflow_dispatch`, 64 s and 58 s): identical counts, secrets masked in the log |
 
 ## What the run produced
 
@@ -76,6 +77,12 @@ Databricks may reclaim for inactivity. Reviving it costs one `bundle deploy`.
 ```
 databricks/databricks.yml        bundle: one job, one serverless environment, no cluster config
 databricks/medallion_job.py      the pipeline (self-contained, ~300 lines)
+.github/workflows/databricks-deploy.yml   manual deploy: validate, deploy, run, keep the run summary
 docs/evidence/databricks-run-summary.json   the numbers above, machine-readable
 docs/adr/0005-databricks-serverless.md      why serverless, what it costs
 ```
+
+The workflow exists to make the deploy reproducible, not to run a service: it is
+`workflow_dispatch`-only, because Free Edition offers no service principals and therefore no
+durable credential — the PAT it uses will expire, and an expired token must not be able to turn the
+commit history red. There is no test workflow yet: calling this "CI/CD" would overstate it.

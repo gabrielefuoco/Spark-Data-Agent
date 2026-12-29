@@ -1,5 +1,21 @@
 # Spark Data Agent
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&amp;logo=python&amp;logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&amp;logo=apachespark&amp;logoColor=white" alt="PySpark" />
+  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&amp;logo=langgraph&amp;logoColor=white" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&amp;logo=databricks&amp;logoColor=white" alt="Databricks" /><br/>
+  <img src="https://img.shields.io/badge/Delta%20Lake-00A972?style=flat-square" alt="Delta Lake" />
+  <img src="https://img.shields.io/badge/Parquet-50ABDA?style=flat-square&amp;logo=apacheparquet&amp;logoColor=white" alt="Parquet" />
+  <img src="https://img.shields.io/badge/MinIO-C72C48?style=flat-square&amp;logo=minio&amp;logoColor=white" alt="MinIO" />
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&amp;logo=streamlit&amp;logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Pandera-475569?style=flat-square" alt="Pandera" />
+  <img src="https://img.shields.io/badge/sqlglot-334155?style=flat-square" alt="sqlglot" />
+  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=flat-square&amp;logo=pytest&amp;logoColor=white" alt="Pytest" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&amp;logo=docker&amp;logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Ollama-000000?style=flat-square&amp;logo=ollama&amp;logoColor=white" alt="Ollama" />
+</p>
+
 Conversational analytics over the **eRISK** corpus — 397,228 Reddit posts by
 people labelled depressed (`label=1`) and controls (`label=0`) — built on a
 PySpark Medallion lakehouse and driven by a LangGraph agent that has to show its

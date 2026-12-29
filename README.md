@@ -5,6 +5,7 @@
   <img src="https://img.shields.io/badge/PySpark-E25A1C?style=for-the-badge&amp;logo=apachespark&amp;logoColor=white" alt="PySpark" />
   <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&amp;logo=langgraph&amp;logoColor=white" alt="LangGraph" />
   <img src="https://img.shields.io/badge/Databricks-FF3621?style=for-the-badge&amp;logo=databricks&amp;logoColor=white" alt="Databricks" /><br/>
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&amp;logo=langchain&amp;logoColor=white" alt="LangChain" />
   <img src="https://img.shields.io/badge/Delta%20Lake-00A972?style=flat-square" alt="Delta Lake" />
   <img src="https://img.shields.io/badge/Parquet-50ABDA?style=flat-square&amp;logo=apacheparquet&amp;logoColor=white" alt="Parquet" />
   <img src="https://img.shields.io/badge/MinIO-C72C48?style=flat-square&amp;logo=minio&amp;logoColor=white" alt="MinIO" />
